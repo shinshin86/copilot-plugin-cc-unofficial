@@ -1,0 +1,20 @@
+{
+  "name": "copilot-plugin-cc-unofficial",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial Claude Code plugin for GitHub Copilot — delegate tasks and run reviews via Copilot SDK.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@github/copilot-sdk": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0"
+  }
+}

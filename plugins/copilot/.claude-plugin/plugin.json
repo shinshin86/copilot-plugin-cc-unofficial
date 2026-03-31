@@ -1,0 +1,7 @@
+{
+  "name": "copilot",
+  "description": "Use GitHub Copilot from Claude Code to review code or delegate tasks.",
+  "author": {
+    "name": "Yuki Shindo"
+  }
+}
