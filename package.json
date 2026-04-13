@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Unofficial Claude Code plugin for GitHub Copilot — delegate tasks and run reviews via Copilot SDK.",
+  "bin": {
+    "copilot-companion": "./bin/copilot-companion.mjs"
+  },
   "license": "Apache-2.0",
   "engines": {
     "node": ">=18.18.0"
