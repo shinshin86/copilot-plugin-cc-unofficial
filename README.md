@@ -1,10 +1,14 @@
 # copilot-plugin-cc-unofficial
 
+[日本語版 README](./README.ja.md)
+
 > **Unofficial disclaimer:** This project is **not** affiliated with, endorsed by, or supported by GitHub, Inc. or any of its subsidiaries. "GitHub Copilot" is a trademark of GitHub, Inc. This plugin uses the GitHub Copilot SDK (Technical Preview) and may break without notice as the SDK evolves.
 
 ## What is this?
 
 **copilot-plugin-cc-unofficial** is a Claude Code plugin that delegates tasks to GitHub Copilot via the Copilot SDK. It brings Copilot's coding capabilities into your Claude Code workflow — ask Claude to hand off implementation, debugging, or review work to Copilot with a single command.
+
+The same runtime can also be used as a standalone terminal command from environments such as Codex CLI.
 
 The architecture and design patterns are inspired by [codex-plugin-cc](https://github.com/openai/codex-plugin-cc) (Apache License 2.0) by OpenAI, reimplemented for the GitHub Copilot SDK.
 
@@ -43,6 +47,24 @@ npm install
 
 This installs `@github/copilot-sdk` (Technical Preview) and other dependencies.
 
+### Optional: install the standalone CLI from GitHub
+
+If you want to use the companion from other repositories, install it globally from GitHub:
+
+```bash
+npm install -g github:shinshin86/copilot-plugin-cc-unofficial
+copilot-companion --help
+```
+
+This keeps `copilot-companion` available as a global command without publishing the package to the npm registry.
+
+If you prefer a direct git URL:
+
+```bash
+npm install -g git+https://github.com/shinshin86/copilot-plugin-cc-unofficial.git
+copilot-companion --help
+```
+
 ### 3. Start Claude Code with the plugin
 
 ```bash
@@ -61,7 +83,64 @@ Inside Claude Code, run:
 
 If everything is configured correctly, you should see `ready: true`.
 
-### First run
+## Standalone CLI
+
+The package also exposes a standalone command:
+
+```bash
+copilot-companion <subcommand> [options]
+```
+
+By default it operates on the current working directory, so the typical flow is to `cd` into the target repository first:
+
+```bash
+copilot-companion setup
+copilot-companion review --base main
+copilot-companion task "investigate why the tests started failing"
+```
+
+If you need to target a different directory without `cd`, pass it explicitly with the optional `--cwd` flag:
+
+```bash
+copilot-companion review --cwd /path/to/target-repo --base main
+```
+
+Available subcommands:
+
+- `setup`
+- `review`
+- `adversarial-review`
+- `task`
+- `status`
+- `result`
+- `cancel`
+- `task-resume-candidate`
+
+Run `copilot-companion --help` to see the full argument list.
+
+## Using from Codex CLI
+
+Codex CLI does not need a plugin bridge for this project. Install `copilot-companion` once, then run it from inside the target repository (or pass `--cwd` if you prefer to stay where you are):
+
+```bash
+copilot-companion review --base main
+copilot-companion task "fix the failing test with the smallest safe patch"
+copilot-companion status
+```
+
+Example prompts for Codex CLI:
+
+```text
+Run `copilot-companion review --base main` in this repo
+```
+
+```text
+Run `copilot-companion task "investigate the failing test"` in this repo
+```
+
+This is the simplest way to reuse the same review/task engine from Codex CLI without depending on Claude Code's plugin loader.
+
+## First run
 
 ```bash
 /copilot:rescue say hello and confirm you are GitHub Copilot
